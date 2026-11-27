@@ -1,0 +1,17 @@
+{
+  "name": "Janti's Dog Grooming",
+  "short_name": "Janti's Grooming",
+  "description": "Professional, gentle pet grooming in Kampala, Uganda.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fcfdf9",
+  "theme_color": "#643718",
+  "icons": [
+    {
+      "src": "Assets/JDG%20LOGO%20PNG.avif",
+      "sizes": "192x192 512x512",
+      "type": "image/avif",
+      "purpose": "any maskable"
+    }
+  ]
+}
