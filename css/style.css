@@ -38,7 +38,7 @@
   --font-family-heading: "Playpen Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, cursive, sans-serif;
 
   --container-max-width: 1200px;
-  --header-height: 84px;
+  --header-height: 112px;
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 22px;
@@ -263,17 +263,45 @@ ul, ol {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: clamp(1.25rem, 0.8rem + 1.6vw, 2.75rem);
 }
 
 .nav-link {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-brown);
-  padding: 0.4rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
   border-radius: var(--radius-sm);
+  color: var(--color-brown);
+  text-decoration: none;
   transition: all var(--transition-fast);
   position: relative;
+  min-width: 72px;
+  line-height: 1.15;
+}
+
+.nav-icon {
+  width: 52px;
+  height: 52px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  display: block;
+}
+
+.nav-text {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+.nav-link:hover .nav-icon {
+  transform: translateY(-3px) scale(1.08);
 }
 
 .nav-link:hover {
@@ -282,9 +310,31 @@ ul, ol {
 }
 
 .nav-link[aria-current="page"] {
-  color: var(--color-brown);
+  color: var(--color-brown-dark);
   font-weight: 800;
   background-color: var(--color-green);
+}
+
+.nav-link[aria-current="page"] .nav-icon {
+  transform: scale(1.05);
+}
+
+@media (min-width: 993px) {
+  .site-header .brand-link {
+    display: none !important;
+  }
+  .site-header .header-inner {
+    justify-content: center;
+  }
+  .site-nav {
+    margin: 0 auto;
+    width: 100%;
+    justify-content: center;
+  }
+  .nav-links {
+    margin: 0 auto;
+    justify-content: center;
+  }
 }
 
 .header-actions {
@@ -416,12 +466,59 @@ ul, ol {
   transform: scale(1.08);
 }
 
+.social-round-phone {
+  background-color: var(--color-brown);
+}
+
+.social-round-phone:hover {
+  background-color: var(--color-brown-light);
+}
+
 .social-round-whatsapp {
   background-color: var(--color-whatsapp);
 }
 
+.social-round-whatsapp:hover {
+  background-color: var(--color-whatsapp-hover);
+}
+
 .social-round-instagram {
   background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
+.social-round-instagram:hover {
+  filter: brightness(1.1);
+}
+
+.cta-social-logos,
+.drawer-social-logos {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.cta-social-logos .social-round-btn {
+  width: 54px;
+  height: 54px;
+}
+
+.cta-social-logos .social-round-btn svg {
+  width: 26px;
+  height: 26px;
+}
+
+.drawer-social-logos {
+  justify-content: center;
+}
+
+.drawer-social-logos .social-round-btn {
+  width: 52px;
+  height: 52px;
+}
+
+.drawer-social-logos .social-round-btn svg {
+  width: 24px;
+  height: 24px;
 }
 
 .social-round-btn svg {
@@ -457,6 +554,7 @@ ul, ol {
    ========================================================================== */
 .hero-white {
   background: #ffffff !important;
+  padding-bottom: clamp(3rem, 2.5rem + 3vw, 5.5rem);
 }
 
 .hero-logo-img {
@@ -471,7 +569,18 @@ ul, ol {
   font-weight: 700;
   color: var(--color-brown);
   line-height: 1.5;
-  margin: 0;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 993px) {
+  .hero-white {
+    padding-bottom: 6rem;
+  }
+  .hero-quote-text {
+    margin-top: 1.75rem;
+    margin-bottom: 2.75rem;
+  }
 }
 
 .hero-grid {
@@ -1340,23 +1449,27 @@ img[src*="CALL TODAY"] {
 }
 
 /* ==========================================================================
-   FLOATING ACTION BUTTONS (WHATSAPP + INSTAGRAM AT BOTTOM OF EACH PAGE)
+   FLOATING ACTION BUTTONS (WHATSAPP + INSTAGRAM ONLY ON MOBILE VIEW, STACKED)
    ========================================================================== */
 .floating-actions {
-  position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  z-index: 999;
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  padding: 0.4rem;
-  border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-lg);
-  border: 1px solid var(--color-border);
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .floating-actions {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    z-index: 999;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    background: transparent;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
 }
 
 .floating-btn {
@@ -1483,12 +1596,28 @@ img[src*="CALL TODAY"] {
 }
 
 .drawer-link {
-  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--color-brown);
-  padding: 0.75rem 1rem;
+  padding: 0.65rem 1rem;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.drawer-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
+.drawer-text {
+  flex-grow: 1;
 }
 
 .drawer-link:hover,
@@ -1564,7 +1693,25 @@ img[src*="CALL TODAY"] {
   }
 
   .footer-grid {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1.25rem;
+  }
+
+  .footer-grid > :nth-child(1) {
+    grid-column: 1 / -1;
+  }
+
+  .footer-grid > :nth-child(2) {
+    grid-column: 1;
+  }
+
+  .footer-grid > :nth-child(3) {
+    grid-column: 2;
+  }
+
+  .footer-grid > :nth-child(4) {
+    grid-column: 1 / -1;
   }
 
   .footer-bottom {
