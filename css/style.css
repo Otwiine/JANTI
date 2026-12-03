@@ -53,7 +53,9 @@
 }
 
 /* Base reset & modern box sizing */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -78,7 +80,8 @@ body {
 }
 
 /* Responsive typography using clamp() conforming to WCAG 1.4.4 */
-h1, .h1 {
+h1,
+.h1 {
   font-size: clamp(2rem, 1.25rem + 3.2vw, 3.25rem);
   line-height: 1.15;
   font-weight: 800;
@@ -86,7 +89,8 @@ h1, .h1 {
   letter-spacing: -0.02em;
 }
 
-h2, .h2 {
+h2,
+.h2 {
   font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.4rem);
   line-height: 1.25;
   font-weight: 800;
@@ -94,14 +98,16 @@ h2, .h2 {
   letter-spacing: -0.015em;
 }
 
-h3, .h3 {
+h3,
+.h3 {
   font-size: clamp(1.25rem, 1rem + 1.2vw, 1.65rem);
   line-height: 1.35;
   font-weight: 700;
   color: var(--color-brown);
 }
 
-h4, .h4 {
+h4,
+.h4 {
   font-size: 1.15rem;
   line-height: 1.4;
   font-weight: 700;
@@ -126,7 +132,8 @@ a:hover {
   color: var(--color-brown-light);
 }
 
-img, svg {
+img,
+svg {
   display: block;
   max-width: 100%;
   height: auto;
@@ -139,7 +146,8 @@ button {
   background: none;
 }
 
-ul, ol {
+ul,
+ol {
   list-style: none;
 }
 
@@ -324,14 +332,17 @@ ul, ol {
   .site-header .brand-link {
     display: none !important;
   }
+
   .site-header .header-inner {
     justify-content: center;
   }
+
   .site-nav {
     margin: 0 auto;
     width: 100%;
     justify-content: center;
   }
+
   .nav-links {
     margin: 0 auto;
     justify-content: center;
@@ -688,11 +699,13 @@ img[src*="CALL TODAY"] {
   fill: var(--color-brown);
   opacity: 0.3;
 }
+
 .paw-track-hero .paw-icon:nth-child(2) {
   transform: rotate(20deg) scale(1.15);
   fill: var(--color-green-dark);
   opacity: 0.55;
 }
+
 .paw-track-hero .paw-icon:nth-child(3) {
   transform: rotate(-8deg) scale(1.35);
   fill: var(--color-brown-light);
@@ -726,6 +739,7 @@ img[src*="CALL TODAY"] {
   fill: var(--color-brown);
   opacity: 0.3;
 }
+
 .paw-track-header .paw-icon:nth-child(2) {
   transform: rotate(18deg) scale(1.2);
   fill: var(--color-green-dark);
@@ -778,7 +792,7 @@ img[src*="CALL TODAY"] {
   overflow: hidden;
 }
 
-.has-paw-decor > .container {
+.has-paw-decor>.container {
   position: relative;
   z-index: 1;
 }
@@ -875,6 +889,83 @@ img[src*="CALL TODAY"] {
 }
 
 /* ==========================================================================
+   DOG IN LAP FEATURE BAND (BETWEEN HERO & POLICIES ON INDEX)
+   ========================================================================== */
+.dog-lap-section {
+  background-color: #ffffff;
+  padding: 0 0 1.25rem;
+  border-top: none;
+}
+
+.dog-lap-section .container {
+  max-width: 1480px;
+}
+
+.dog-lap-grid {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) minmax(0, 840px) minmax(160px, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 0.75rem + 1.25vw, 2rem);
+}
+
+.dog-lap-text {
+  margin: 0;
+  color: var(--color-brown);
+  line-height: 1.4;
+}
+
+.dog-lap-left {
+  font-size: clamp(0.95rem, 0.88rem + 0.3vw, 1.08rem);
+  font-weight: 600;
+  text-align: right;
+}
+
+.dog-lap-right {
+  font-size: clamp(1.12rem, 1rem + 0.45vw, 1.35rem);
+  font-weight: 800;
+  text-align: left;
+}
+
+.dog-lap-image-wrap {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: none;
+  background-color: transparent;
+  width: 100%;
+  max-width: 840px;
+  margin-inline: auto;
+}
+
+.dog-lap-image-wrap img {
+  display: block;
+  width: 100%;
+  max-width: 840px;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .dog-lap-section {
+    padding: 1.25rem 0;
+  }
+
+  .dog-lap-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .dog-lap-left,
+  .dog-lap-right {
+    text-align: center;
+  }
+
+  .dog-lap-image-wrap {
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================================
    IMPORTANT POLICIES BANNER (CRITICAL FROM WIX SITE)
    ========================================================================== */
 .policy-banner-section {
@@ -928,7 +1019,7 @@ img[src*="CALL TODAY"] {
   margin: 0.25rem 0 0;
 }
 
-.policy-group + .policy-group {
+.policy-group+.policy-group {
   margin-top: 1.35rem;
 }
 
@@ -1441,6 +1532,7 @@ a {
 }
 
 @container (width < 660px) {
+
   .pricing-table,
   .pricing-table thead,
   .pricing-table tbody,
@@ -1505,10 +1597,21 @@ a {
     font-size: 0.86rem;
   }
 
-  .pricing-table tbody td:nth-child(2)::before { content: var(--label-2); }
-  .pricing-table tbody td:nth-child(3)::before { content: var(--label-3); }
-  .pricing-table tbody td:nth-child(4)::before { content: var(--label-4); }
-  .pricing-table tbody td:nth-child(5)::before { content: var(--label-5); }
+  .pricing-table tbody td:nth-child(2)::before {
+    content: var(--label-2);
+  }
+
+  .pricing-table tbody td:nth-child(3)::before {
+    content: var(--label-3);
+  }
+
+  .pricing-table tbody td:nth-child(4)::before {
+    content: var(--label-4);
+  }
+
+  .pricing-table tbody td:nth-child(5)::before {
+    content: var(--label-5);
+  }
 }
 
 @media (max-width: 1080px) {
@@ -1986,11 +2089,11 @@ a {
   rotate: -90deg;
 }
 
-.faq-item[open] > .faq-question::before {
+.faq-item[open]>.faq-question::before {
   rotate: 0deg;
 }
 
-.faq-item[open] > .faq-question {
+.faq-item[open]>.faq-question {
   background-color: var(--color-green-subtle);
   border-bottom: 1px solid var(--color-border);
 }
@@ -2368,7 +2471,8 @@ a {
     height: 48px;
   }
 
-  .nav-links, .header-cta {
+  .nav-links,
+  .header-cta {
     display: none;
   }
 
@@ -2437,19 +2541,19 @@ a {
     gap: 2rem 1.25rem;
   }
 
-  .footer-grid > :nth-child(1) {
+  .footer-grid> :nth-child(1) {
     grid-column: 1 / -1;
   }
 
-  .footer-grid > :nth-child(2) {
+  .footer-grid> :nth-child(2) {
     grid-column: 1;
   }
 
-  .footer-grid > :nth-child(3) {
+  .footer-grid> :nth-child(3) {
     grid-column: 2;
   }
 
-  .footer-grid > :nth-child(4) {
+  .footer-grid> :nth-child(4) {
     grid-column: 1 / -1;
   }
 
