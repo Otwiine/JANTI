@@ -47,10 +47,10 @@ Janti's Dog Grooming is a pet grooming salon based in Kampala, Uganda, dedicated
 
 ## Key Web Pages
 - Home: https://jantisdoggrooming.com/
-- About Us: https://jantisdoggrooming.com/about.html
-- Services & Pricing: https://jantisdoggrooming.com/services.html
-- Gallery: https://jantisdoggrooming.com/gallery.html
-- FAQ: https://jantisdoggrooming.com/faq.html
-- Contact Us: https://jantisdoggrooming.com/contact.html
-- Privacy Policy: https://jantisdoggrooming.com/privacy-policy.html
-- Terms & Conditions: https://jantisdoggrooming.com/terms-conditions.html
+- About Us: https://jantisdoggrooming.com/about
+- Services & Pricing: https://jantisdoggrooming.com/services
+- Gallery: https://jantisdoggrooming.com/gallery
+- FAQ: https://jantisdoggrooming.com/faq
+- Contact Us: https://jantisdoggrooming.com/contact
+- Privacy Policy: https://jantisdoggrooming.com/privacy-policy
+- Terms & Conditions: https://jantisdoggrooming.com/terms-conditions
