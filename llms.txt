@@ -12,7 +12,7 @@ Janti's Dog Grooming is a pet grooming salon based in Kampala, Uganda, dedicated
 - Operating Hours:
   - Tuesday – Friday: 9:00 AM – 3:00 PM
   - Saturday: 10:00 AM – 4:00 PM
-  - Sundays, Religious Holidays & Public Holidays: Closed
+  - Mondays, Sundays, Religious Holidays & Public Holidays: Closed
 
 ## Grooming Services & Packages
 - Package 1 (Wash & Brush): Smooth coat dogs only. Includes warm hydro-bath, blow dry, hygiene clip, ear cleaning, and anal gland expression.
