@@ -1971,6 +1971,12 @@ a {
   position: relative;
 }
 
+.gallery-item picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .gallery-item img {
   width: 100%;
   height: 100%;
@@ -1980,6 +1986,40 @@ a {
 
 .gallery-item img.gallery-img-top {
   object-position: center 20%;
+}
+
+.gallery-item img.gallery-img-before {
+  object-position: 38% center;
+}
+
+.gallery-item img.gallery-img-after {
+  object-position: 56% center;
+}
+
+.gallery-badge {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  z-index: 1;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+}
+
+.gallery-badge--before {
+  background: rgba(100, 55, 24, 0.9);
+  color: #ffffff;
+}
+
+.gallery-badge--after {
+  background: rgba(208, 223, 148, 0.96);
+  color: var(--color-brown-dark);
 }
 
 /* ==========================================================================

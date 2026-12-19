@@ -35,9 +35,10 @@ DirectoryIndex index.html
   RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
 
-# Serve AVIF images and Web App Manifest with proper MIME types
+# Serve AVIF/WebP images and Web App Manifest with proper MIME types
 <IfModule mod_mime.c>
   AddType image/avif avif
+  AddType image/webp webp
   AddType application/manifest+json webmanifest
 </IfModule>
 
@@ -50,6 +51,7 @@ DirectoryIndex index.html
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 year"
